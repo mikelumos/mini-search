@@ -1,0 +1,39 @@
+{
+  "categories": {
+    "体育": 266,
+    "健康": 246,
+    "娱乐": 238,
+    "教育": 262,
+    "旅游": 240,
+    "科技": 235,
+    "美食": 260,
+    "财经": 253
+  },
+  "cleaning": {
+    "clean": 2000,
+    "dropped_duplicate": 100,
+    "dropped_empty_or_short": 50,
+    "dropped_spam": 50,
+    "raw": 2200
+  },
+  "dirty_injected": {
+    "duplicate": 100,
+    "empty": 50,
+    "spam": 50
+  },
+  "doc_len_chars": {
+    "max": 217,
+    "mean": 152.6,
+    "min": 96
+  },
+  "queries": {
+    "dev": 100,
+    "max_relevant": 119,
+    "mean_relevant_per_query": 96.9,
+    "min_relevant": 76,
+    "test": 100,
+    "total": 200
+  },
+  "seed": 20261231,
+  "synthetic": true
+}
