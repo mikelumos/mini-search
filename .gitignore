@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 data/processed/*.csv
 data/processed/queries.json
+data/processed/index_*.json

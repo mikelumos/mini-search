@@ -1,0 +1,116 @@
+{
+  "dictionary": {
+    "planted_keyword_overlap": [],
+    "size": 554,
+    "version": "general_dictionary_v1 (frozen 2027-01-01)"
+  },
+  "dictionary_tokenizer": "hand-written forward maximum matching (jieba substitute, not jieba)",
+  "indexes": {
+    "char_bigram": {
+      "avg_df": 496.94,
+      "avg_doc_len_tokens": 122.68,
+      "dev_ablation": {
+        "dev_queries": 100,
+        "mean_candidate_recall_planted_qrels": 0.847,
+        "mean_candidate_set_size": 115.7,
+        "mean_query_oov_token_rate": 0.0,
+        "mean_relevant_containing_query_verbatim": 0.8461,
+        "note": "planted-keyword qrels: pipeline validation only, not real search quality"
+      },
+      "index_file_bytes": 2027022,
+      "index_file_md5": "9c3de41f83dfeb1abed14bf314145fac",
+      "n_docs": 2000,
+      "posting_entries": 132684,
+      "singleton_terms": 0,
+      "tokenizer": "char_bigram",
+      "total_tokens": 245363,
+      "vocab_size": 267
+    },
+    "dict_maxmatch": {
+      "avg_df": 345.07,
+      "avg_doc_len_tokens": 57.67,
+      "dev_ablation": {
+        "dev_queries": 100,
+        "mean_candidate_recall_planted_qrels": 0.8592,
+        "mean_candidate_set_size": 104.6,
+        "mean_query_oov_token_rate": 0.0,
+        "mean_relevant_containing_query_verbatim": 0.8461,
+        "note": "planted-keyword qrels: pipeline validation only, not real search quality"
+      },
+      "index_file_bytes": 887865,
+      "index_file_md5": "317030a0468d5ba9a0253370a3c275c1",
+      "n_docs": 2000,
+      "posting_entries": 56937,
+      "singleton_terms": 0,
+      "tokenizer": "dict_maxmatch",
+      "total_tokens": 115345,
+      "vocab_size": 165
+    }
+  },
+  "jieba_installed": false,
+  "n_docs": 2000,
+  "robustness_preregistration_sha256": "4d0e3b3f0f46a1ab0213bd57b3e523a24b41dffebd651f123fd9141b303dd28a",
+  "synthetic_corpus": true,
+  "tokenization_examples": {
+    "人工智能最近有什么新变化吗": {
+      "char_bigram": [
+        "人工",
+        "工智",
+        "智能",
+        "能最",
+        "最近",
+        "近有",
+        "有什",
+        "什么",
+        "么新",
+        "新变",
+        "变化",
+        "化吗"
+      ],
+      "dict_maxmatch": [
+        "人工",
+        "智能",
+        "最近",
+        "什么",
+        "新变化"
+      ]
+    },
+    "火锅底料怎么选": {
+      "char_bigram": [
+        "火锅",
+        "锅底",
+        "底料",
+        "料怎",
+        "怎么",
+        "么选"
+      ],
+      "dict_maxmatch": [
+        "火",
+        "锅底",
+        "料",
+        "怎么",
+        "选"
+      ]
+    },
+    "足球比赛什么时候开始": {
+      "char_bigram": [
+        "足球",
+        "球比",
+        "比赛",
+        "赛什",
+        "什么",
+        "么时",
+        "时候",
+        "候开",
+        "开始"
+      ],
+      "dict_maxmatch": [
+        "足",
+        "球",
+        "比赛",
+        "什么时候",
+        "开始"
+      ]
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "amendments": [],
+  "counts": {
+    "natural_question": 16,
+    "no_relevant_result": 16,
+    "synonym_rewrite": 16,
+    "typo": 16
+  },
+  "labeling_rule": "For synonym_rewrite / typo / natural_question: a document is relevant (grade 1) iff its category equals intended_category, regardless of which planted keywords it contains. For no_relevant_result: no document is relevant (empty qrels). Relevant counts are computed from corpus category metadata at evaluation time.",
+  "name": "robustness_subset",
+  "preregistered_before": "tokenization and inverted index construction (slice 2)",
+  "preregistered_on": "2027-01-01",
+  "provenance": "Method adopted by cocoo after review with chrispaulll1028@gmail.com's Muse on 2026-12-31; told to the user, no reply recorded. This is cocoo's adoption, not the user's choice.",
+  "purpose": "Check search behaviour outside the planted-keyword main query set. The main qrels (planted keywords) are pipeline validation only and do not represent real search quality.",
+  "queries": [
+    {
+      "intended_category": "科技",
+      "query": "智能机器学习进展",
+      "query_id": "rob_syn_00",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "科技",
+      "query": "处理器制造技术",
+      "query_id": "rob_syn_01",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "体育",
+      "query": "踢球比赛结果",
+      "query_id": "rob_syn_02",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "体育",
+      "query": "投篮得分纪录",
+      "query_id": "rob_syn_03",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "美食",
+      "query": "麻辣烫锅底做法",
+      "query_id": "rob_syn_04",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "美食",
+      "query": "手工面食做法",
+      "query_id": "rob_syn_05",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "旅游",
+      "query": "江南水乡游记",
+      "query_id": "rob_syn_06",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "旅游",
+      "query": "海边度假住宿",
+      "query_id": "rob_syn_07",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "财经",
+      "query": "证券市场行情",
+      "query_id": "rob_syn_08",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "财经",
+      "query": "理财产品收益",
+      "query_id": "rob_syn_09",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "健康",
+      "query": "夜间休息质量",
+      "query_id": "rob_syn_10",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "健康",
+      "query": "防疫针接种时间",
+      "query_id": "rob_syn_11",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "教育",
+      "query": "研究生入学备考",
+      "query_id": "rob_syn_12",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "教育",
+      "query": "出国读书申请",
+      "query_id": "rob_syn_13",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "娱乐",
+      "query": "影院新片上映",
+      "query_id": "rob_syn_14",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "娱乐",
+      "query": "流行歌曲排行榜",
+      "query_id": "rob_syn_15",
+      "type": "synonym_rewrite"
+    },
+    {
+      "intended_category": "科技",
+      "query": "人工智熊",
+      "query_id": "rob_typ_00",
+      "type": "typo"
+    },
+    {
+      "intended_category": "科技",
+      "query": "芯偏",
+      "query_id": "rob_typ_01",
+      "type": "typo"
+    },
+    {
+      "intended_category": "体育",
+      "query": "足求",
+      "query_id": "rob_typ_02",
+      "type": "typo"
+    },
+    {
+      "intended_category": "体育",
+      "query": "篮求",
+      "query_id": "rob_typ_03",
+      "type": "typo"
+    },
+    {
+      "intended_category": "美食",
+      "query": "火郭",
+      "query_id": "rob_typ_04",
+      "type": "typo"
+    },
+    {
+      "intended_category": "美食",
+      "query": "面调",
+      "query_id": "rob_typ_05",
+      "type": "typo"
+    },
+    {
+      "intended_category": "旅游",
+      "query": "古真",
+      "query_id": "rob_typ_06",
+      "type": "typo"
+    },
+    {
+      "intended_category": "旅游",
+      "query": "海导",
+      "query_id": "rob_typ_07",
+      "type": "typo"
+    },
+    {
+      "intended_category": "财经",
+      "query": "股标",
+      "query_id": "rob_typ_08",
+      "type": "typo"
+    },
+    {
+      "intended_category": "财经",
+      "query": "基全",
+      "query_id": "rob_typ_09",
+      "type": "typo"
+    },
+    {
+      "intended_category": "健康",
+      "query": "睡棉",
+      "query_id": "rob_typ_10",
+      "type": "typo"
+    },
+    {
+      "intended_category": "健康",
+      "query": "营氧",
+      "query_id": "rob_typ_11",
+      "type": "typo"
+    },
+    {
+      "intended_category": "教育",
+      "query": "考言",
+      "query_id": "rob_typ_12",
+      "type": "typo"
+    },
+    {
+      "intended_category": "教育",
+      "query": "课成",
+      "query_id": "rob_typ_13",
+      "type": "typo"
+    },
+    {
+      "intended_category": "娱乐",
+      "query": "电景",
+      "query_id": "rob_typ_14",
+      "type": "typo"
+    },
+    {
+      "intended_category": "娱乐",
+      "query": "音东",
+      "query_id": "rob_typ_15",
+      "type": "typo"
+    },
+    {
+      "intended_category": "科技",
+      "query": "人工智能最近有什么新变化吗",
+      "query_id": "rob_nat_00",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "科技",
+      "query": "大模型为什么这么火",
+      "query_id": "rob_nat_01",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "体育",
+      "query": "足球比赛什么时候开始",
+      "query_id": "rob_nat_02",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "体育",
+      "query": "马拉松新手怎么准备",
+      "query_id": "rob_nat_03",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "美食",
+      "query": "火锅底料怎么选",
+      "query_id": "rob_nat_04",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "美食",
+      "query": "咖啡怎么冲才好喝",
+      "query_id": "rob_nat_05",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "旅游",
+      "query": "去海岛玩要带什么",
+      "query_id": "rob_nat_06",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "旅游",
+      "query": "机票什么时候买便宜",
+      "query_id": "rob_nat_07",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "财经",
+      "query": "股票新手怎么入门",
+      "query_id": "rob_nat_08",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "财经",
+      "query": "利率涨了对普通人有什么影响",
+      "query_id": "rob_nat_09",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "健康",
+      "query": "睡眠不好怎么改善",
+      "query_id": "rob_nat_10",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "健康",
+      "query": "体检前要注意什么",
+      "query_id": "rob_nat_11",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "教育",
+      "query": "考研英语怎么复习",
+      "query_id": "rob_nat_12",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "教育",
+      "query": "留学申请要准备什么材料",
+      "query_id": "rob_nat_13",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "娱乐",
+      "query": "最近有什么好看的电影",
+      "query_id": "rob_nat_14",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": "娱乐",
+      "query": "演唱会门票怎么抢",
+      "query_id": "rob_nat_15",
+      "type": "natural_question"
+    },
+    {
+      "intended_category": null,
+      "query": "天气预报明天会下雨吗",
+      "query_id": "rob_non_00",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "汽车保养多少钱",
+      "query_id": "rob_non_01",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "手机屏幕碎了怎么修",
+      "query_id": "rob_non_02",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "猫咪掉毛怎么办",
+      "query_id": "rob_non_03",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "房租合同怎么签",
+      "query_id": "rob_non_04",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "飞机延误怎么赔偿",
+      "query_id": "rob_non_05",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "牙疼吃什么药",
+      "query_id": "rob_non_06",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "冬天穿什么衣服保暖",
+      "query_id": "rob_non_07",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "快递丢了怎么投诉",
+      "query_id": "rob_non_08",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "电脑开机黑屏怎么办",
+      "query_id": "rob_non_09",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "结婚登记需要什么证件",
+      "query_id": "rob_non_10",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "钓鱼新手用什么鱼竿",
+      "query_id": "rob_non_11",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "钢琴入门怎么练",
+      "query_id": "rob_non_12",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "搬家公司怎么收费",
+      "query_id": "rob_non_13",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "护照过期怎么换",
+      "query_id": "rob_non_14",
+      "type": "no_relevant_result"
+    },
+    {
+      "intended_category": null,
+      "query": "阳台种菜用什么土",
+      "query_id": "rob_non_15",
+      "type": "no_relevant_result"
+    }
+  ],
+  "query_design_notes": [
+    "synonym_rewrite queries avoid the planted topic keywords and the category name verbatim, so a hit cannot come from copying the answer term.",
+    "typo queries are one-character substitutions of a topic term; relevance is still by category only.",
+    "natural_question queries are question-form and may contain a topic term, as real users type them; they avoid the category name verbatim.",
+    "no_relevant_result queries are about topics outside the 8 corpus categories.",
+    "Known synthetic limitation: corpus bodies contain the category name in a template sentence, which is why queries above avoid the category name; synonym terms largely do not occur in the synthetic vocabulary, so low synonym scores partly measure vocabulary absence, not only ranking quality. Report that boundary with the numbers."
+  ],
+  "reporting_rule": "Report each of the four types separately (n, NDCG@10, MRR@10, Recall@50); never mix into the main dev/test metrics. For no_relevant_result report false_positive_rate (share of queries returning >=1 result in top 10) and mean returned count instead of NDCG/MRR/Recall.",
+  "status": "frozen; amendments must be dated, keep original text, and be recorded below",
+  "tuning_rule": "This subset is not used to tune tokenization or BM25 parameters (main dev queries are). First evaluation is slice 4. Slice 5 query-understanding methods must be general (e.g. edit-distance correction, a general synonym table) and must not hardcode these exact queries; before/after numbers on this set must disclose that the set was visible from preregistration.",
+  "version": 1
+}
