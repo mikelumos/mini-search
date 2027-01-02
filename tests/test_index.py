@@ -62,8 +62,16 @@ class TestIndex(unittest.TestCase):
         idx = build_index(self.DOCS, tokenize_bigram, "char_bigram")
         self.assertEqual(idx.n_docs, 3)
         self.assertEqual(idx.df("比赛"), 2)          # d1, d3
-        self.assertGreaterEqual(idx.postings["足球"]["d1"], 2)
-        self.assertEqual(idx.doc_len["d2"], len(tokenize_bigram("火锅 火锅好吃")))
+        self.assertGreaterEqual(idx.tf("足球", "d1"), 2)
+        self.assertEqual(idx.doc_len["d2"],
+                         len(tokenize_bigram("火锅")) + len(tokenize_bigram("火锅好吃")))
+        # format v2: per-field positions, 0-based within the field
+        entry = idx.postings["足球"]["d1"]
+        self.assertEqual(entry["tf"], len(entry["title"]) + len(entry["body"]))
+        self.assertEqual(entry["title"], [0])
+        self.assertEqual(idx.format_version, 2)
+        self.assertEqual(idx.field_len["d1"]["title"],
+                         len(tokenize_bigram("足球比赛")))
         self.assertAlmostEqual(
             idx.avgdl, sum(idx.doc_len.values()) / 3)
 
@@ -74,9 +82,9 @@ class TestIndex(unittest.TestCase):
 
     def test_duplicate_doc_id_rejected(self):
         idx = InvertedIndex("x")
-        idx.add("d1", ["a"])
+        idx.add("d1", {"title": ["a"], "body": []})
         with self.assertRaises(ValueError):
-            idx.add("d1", ["b"])
+            idx.add("d1", {"title": ["b"], "body": []})
 
     def test_save_load_roundtrip(self):
         idx = build_index(self.DOCS, tokenize_bigram, "char_bigram")

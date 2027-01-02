@@ -1,14 +1,15 @@
 {
-  "dictionary": {
+  "hand_dictionary": {
     "planted_keyword_overlap": [],
     "size": 554,
     "version": "general_dictionary_v1 (frozen 2027-01-01)"
   },
-  "dictionary_tokenizer": "hand-written forward maximum matching (jieba substitute, not jieba)",
+  "index_format_version": 2,
   "indexes": {
     "char_bigram": {
       "avg_df": 496.94,
       "avg_doc_len_tokens": 122.68,
+      "avg_title_len_tokens": 9.54,
       "dev_ablation": {
         "dev_queries": 100,
         "mean_candidate_recall_planted_qrels": 0.847,
@@ -17,8 +18,9 @@
         "mean_relevant_containing_query_verbatim": 0.8461,
         "note": "planted-keyword qrels: pipeline validation only, not real search quality"
       },
-      "index_file_bytes": 2027022,
-      "index_file_md5": "9c3de41f83dfeb1abed14bf314145fac",
+      "format_version": 2,
+      "index_file_bytes": 7190560,
+      "index_file_md5": "f077f327517dbe8e4550a153271d867c",
       "n_docs": 2000,
       "posting_entries": 132684,
       "singleton_terms": 0,
@@ -29,6 +31,7 @@
     "dict_maxmatch": {
       "avg_df": 345.07,
       "avg_doc_len_tokens": 57.67,
+      "avg_title_len_tokens": 4.51,
       "dev_ablation": {
         "dev_queries": 100,
         "mean_candidate_recall_planted_qrels": 0.8592,
@@ -37,17 +40,55 @@
         "mean_relevant_containing_query_verbatim": 0.8461,
         "note": "planted-keyword qrels: pipeline validation only, not real search quality"
       },
-      "index_file_bytes": 887865,
-      "index_file_md5": "317030a0468d5ba9a0253370a3c275c1",
+      "format_version": 2,
+      "index_file_bytes": 3152566,
+      "index_file_md5": "426f2109a8dfb887c9f862114308160a",
       "n_docs": 2000,
       "posting_entries": 56937,
       "singleton_terms": 0,
       "tokenizer": "dict_maxmatch",
       "total_tokens": 115345,
       "vocab_size": 165
+    },
+    "jieba": {
+      "avg_df": 561.2,
+      "avg_doc_len_tokens": 72.52,
+      "avg_title_len_tokens": 6.74,
+      "dev_ablation": {
+        "dev_queries": 100,
+        "mean_candidate_recall_planted_qrels": 0.8461,
+        "mean_candidate_set_size": 82.2,
+        "mean_query_oov_token_rate": 0.0,
+        "mean_relevant_containing_query_verbatim": 0.8461,
+        "note": "planted-keyword qrels: pipeline validation only, not real search quality"
+      },
+      "format_version": 2,
+      "index_file_bytes": 4078547,
+      "index_file_md5": "331b31a2dae40bd7acc3a61ffdfd419d",
+      "n_docs": 2000,
+      "posting_entries": 74640,
+      "singleton_terms": 0,
+      "tokenizer": "jieba",
+      "total_tokens": 145049,
+      "vocab_size": 133
     }
   },
-  "jieba_installed": false,
+  "jieba": {
+    "default_dictionary_entries": 349045,
+    "default_dictionary_file": "jieba/dict.txt (package default, no custom dictionary added)",
+    "default_dictionary_sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+    "note": "coverage is a property of the standard public dictionary, reported for honesty; nothing was added to it",
+    "planted_keywords_in_default_dictionary": 61,
+    "planted_keywords_missing": [
+      "云计算",
+      "大模型",
+      "财报"
+    ],
+    "planted_keywords_total": 64,
+    "version": "0.42.1"
+  },
+  "learning_arm": "dict_maxmatch (hand-written, third arm only)",
+  "main_contrast": "jieba vs char_bigram (both no stopword removal)",
   "n_docs": 2000,
   "robustness_preregistration_sha256": "4d0e3b3f0f46a1ab0213bd57b3e523a24b41dffebd651f123fd9141b303dd28a",
   "synthetic_corpus": true,
@@ -73,6 +114,15 @@
         "最近",
         "什么",
         "新变化"
+      ],
+      "jieba": [
+        "人工智能",
+        "最近",
+        "有",
+        "什么",
+        "新",
+        "变化",
+        "吗"
       ]
     },
     "火锅底料怎么选": {
@@ -88,6 +138,12 @@
         "火",
         "锅底",
         "料",
+        "怎么",
+        "选"
+      ],
+      "jieba": [
+        "火锅",
+        "底料",
         "怎么",
         "选"
       ]
@@ -109,6 +165,12 @@
         "球",
         "比赛",
         "什么时候",
+        "开始"
+      ],
+      "jieba": [
+        "足球比赛",
+        "什么",
+        "时候",
         "开始"
       ]
     }

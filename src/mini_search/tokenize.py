@@ -1,16 +1,24 @@
-"""Chinese tokenization, two ways, for an ablation (slice 2).
+"""Chinese tokenization arms (slice 2, remediated 2027-01-02).
 
-Honest boundary: jieba is NOT installed in this environment (verified
-2027-01-01, import fails). The dictionary tokenizer below is a hand-written
-forward maximum-matching substitute, labelled as such everywhere; it is not
-jieba and no jieba numbers are claimed. Decision recorded in progress log:
-not installing a new dependency for this slice -- stdlib-only keeps the
-project reproducible in one command, and maximum matching is the teaching
-point here; a real system would use a maintained segmenter + real dictionary.
+Three arms, roles fixed by the adopted method (cocoo adoption after mutual
+review, disclosed to the user, not the user choice):
+- ``jieba`` -- MAIN dictionary arm. Real jieba, version locked in
+  requirements.txt, default dictionary only, NO custom dictionary added.
+  Its default dictionary is a standard public dictionary that predates this
+  corpus; planted keywords are ordinary Chinese words and most of them are
+  naturally in it. Coverage is measured and reported, not hidden.
+- ``char_bigram`` -- MAIN contrast arm.
+- ``dict_maxmatch`` -- hand-written forward maximum matching over
+  data/general_dictionary_v1.txt, DEMOTED to a learning implementation
+  (third arm). Slice 2 ran it as a jieba substitute, which deviated from
+  the adopted method; it is never the main conclusion.
 
-Dictionary: data/general_dictionary_v1.txt, frozen 2027-01-01. It must never
-contain a planted topic keyword from corpus generation (that would copy the
-answer into the tokenizer); tests + run_index assert disjointness.
+Main-contrast symmetry: jieba and bigram both keep stopwords (no stopword
+removal on either side). Only the learning arm drops stopwords, as before.
+
+Hand dictionary: data/general_dictionary_v1.txt, frozen 2027-01-01. It must
+never contain a planted topic keyword (that would copy the answer into the
+tokenizer); tests + run_index assert disjointness.
 """
 import pathlib
 import re
@@ -118,3 +126,48 @@ def tokenize_bigram(text):
     if run:
         flush(run)
     return tokens
+
+
+def tokenize_jieba(text):
+    """Main dictionary arm: real jieba, default dictionary, no custom dict.
+
+    No stopword removal (main-contrast symmetry with char_bigram).
+    Punctuation/whitespace-only tokens are dropped; everything else kept.
+    Raises ImportError if jieba is not installed -- never silently
+    substitutes another tokenizer.
+    """
+    import jieba  # local import: learning/bigram arms stay stdlib-only
+    tokens = []
+    for tok in jieba.cut(_normalize(text)):
+        tok = tok.strip()
+        if tok and any(_CJK.match(c) or c.isalnum() for c in tok):
+            tokens.append(tok)
+    return tokens
+
+
+def jieba_info(planted_keywords):
+    """Version + default-dictionary hash + planted-keyword coverage."""
+    import hashlib
+    import importlib.metadata
+    import jieba
+    dict_path = pathlib.Path(jieba.__file__).parent / "dict.txt"
+    raw = dict_path.read_bytes()
+    entries = set()
+    for line in raw.decode("utf-8").splitlines():
+        parts = line.split()
+        if parts:
+            entries.add(parts[0])
+    covered = sorted(k for k in planted_keywords if k in entries)
+    missing = sorted(k for k in planted_keywords if k not in entries)
+    return {
+        "version": importlib.metadata.version("jieba"),
+        "default_dictionary_file": "jieba/dict.txt (package default, "
+                                   "no custom dictionary added)",
+        "default_dictionary_sha256": hashlib.sha256(raw).hexdigest(),
+        "default_dictionary_entries": len(entries),
+        "planted_keywords_total": len(planted_keywords),
+        "planted_keywords_in_default_dictionary": len(covered),
+        "planted_keywords_missing": missing,
+        "note": "coverage is a property of the standard public dictionary, "
+                "reported for honesty; nothing was added to it",
+    }

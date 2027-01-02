@@ -3,3 +3,4 @@ __pycache__/
 data/processed/*.csv
 data/processed/queries.json
 data/processed/index_*.json
+.venv/
